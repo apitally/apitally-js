@@ -302,5 +302,8 @@
     "typescript": "^6.0.3",
     "vitest": "^5.0.0",
     "winston": "^3.19.0"
+  },
+  "overrides": {
+    "@types/node": "$@types/node"
   }
 }
