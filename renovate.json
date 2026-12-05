@@ -16,6 +16,11 @@
       "description": "OpenTelemetry SDK 2.x packages require @opentelemetry/api <1.10.0",
       "matchPackageNames": ["@opentelemetry/api"],
       "allowedVersions": "<1.10.0"
+    },
+    {
+      "description": "Keep @types/node at the lowest supported Node version",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<21"
     }
   ]
 }
