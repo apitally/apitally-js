@@ -52,6 +52,9 @@ export const DEFAULT_MASK_QUERY_PARAMS = [
   "token",
   "password",
   "pwd",
+  "signature",
+  "credential",
+  "^sig$",
 ];
 export const DEFAULT_MASK_HEADERS = ["auth", "api[-_]?key", "secret", "token", "cookie"];
 export const DEFAULT_MASK_BODY_FIELDS = [

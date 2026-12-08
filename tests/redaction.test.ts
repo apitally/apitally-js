@@ -20,6 +20,14 @@ describe("redaction", () => {
     expect(redaction.redactQueryParams("https://example.com/items?token=x", false)).toBe(
       "https://example.com/items?token=%5BREDACTED%5D",
     );
+    expect(
+      redaction.redactQueryParams(
+        "https://bucket.s3.amazonaws.com/file?X-Amz-Credential=c&X-Amz-Signature=s&sig=a&design=1",
+        false,
+      ),
+    ).toBe(
+      "https://bucket.s3.amazonaws.com/file?X-Amz-Credential=%5BREDACTED%5D&X-Amz-Signature=%5BREDACTED%5D&sig=%5BREDACTED%5D&design=1",
+    );
   });
 
   it("preserves query params without a value", () => {
