@@ -1,4 +1,6 @@
+import { createRequire } from "node:module";
 import type { Context, Hono } from "hono";
+import type { matchedRoutes } from "hono/route";
 import { logDebug } from "../logger.js";
 import type { RoutePath } from "../startup.js";
 
@@ -11,6 +13,8 @@ interface MatchedRouteEntry {
 // Handlers composed at app.route() mount time hold the original under this
 // property (Hono's own convention).
 const COMPOSED_HANDLER_PROPERTY = "__COMPOSED_HANDLER";
+
+let matchedRoutesHelper: typeof matchedRoutes | undefined;
 
 // Hono match entries include app.route() mount prefixes. Handler arity
 // distinguishes route handlers from middleware.
@@ -40,11 +44,20 @@ export function resolveStartupPaths(app: Hono): RoutePath[] {
   return paths;
 }
 
-// Hono route helpers use build-private Symbols, so ESM helpers cannot read CJS
-// requests. The request instance getter always uses the matching build.
+// Hono 4 route helpers use build-private Symbols, so ESM helpers cannot read CJS
+// requests, while the request getter always uses the matching build. Hono 5
+// removed the getter and ships only an ESM build, which the helper can read.
 function readMatchedRouteEntries(c: Context): MatchedRouteEntry[] | undefined {
   try {
-    const entries = (c.req as { matchedRoutes?: unknown }).matchedRoutes;
+    let entries: unknown;
+    if ("matchedRoutes" in c.req) {
+      entries = (c.req as { matchedRoutes?: unknown }).matchedRoutes;
+    } else {
+      matchedRoutesHelper ??= (
+        createRequire(import.meta.url)("hono/route") as { matchedRoutes: typeof matchedRoutes }
+      ).matchedRoutes;
+      entries = matchedRoutesHelper(c);
+    }
     return Array.isArray(entries) ? (entries as MatchedRouteEntry[]) : undefined;
   } catch (error) {
     logDebug(`Error reading the matched hono routes: ${String(error)}`);

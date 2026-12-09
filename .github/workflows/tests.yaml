@@ -78,6 +78,7 @@ jobs:
           - hapi
           - hapi-21.0
           - hono
+          - hono-4
           - hono-4.8
           - koa
           - koa-2
@@ -89,6 +90,8 @@ jobs:
             scenario: adonisjs-7
           - node: "22"
             scenario: adonisjs-7
+          - node: "20"
+            scenario: hono
         include:
           - scenario: adonisjs-6.3
             packages: "@adonisjs/core@6.3.0 @adonisjs/assembler@7.8.2"
@@ -134,6 +137,9 @@ jobs:
             testDir: tests/hapi
           - scenario: hono
             packages: hono
+            testDir: tests/hono
+          - scenario: hono-4
+            packages: hono@4
             testDir: tests/hono
           - scenario: hono-4.8
             packages: hono@4.8.4 @opentelemetry/api@1.9.0
