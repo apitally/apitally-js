@@ -89,6 +89,8 @@ jobs:
             scenario: adonisjs-7
           - node: "22"
             scenario: adonisjs-7
+          - node: "20"
+            scenario: hono
         include:
           - scenario: adonisjs-6.3
             packages: "@adonisjs/core@6.3.0 @adonisjs/assembler@7.8.2"
