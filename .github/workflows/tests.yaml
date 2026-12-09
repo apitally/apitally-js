@@ -78,6 +78,7 @@ jobs:
           - hapi
           - hapi-21.0
           - hono
+          - hono-4
           - hono-4.8
           - koa
           - koa-2
@@ -136,6 +137,9 @@ jobs:
             testDir: tests/hapi
           - scenario: hono
             packages: hono
+            testDir: tests/hono
+          - scenario: hono-4
+            packages: hono@4
             testDir: tests/hono
           - scenario: hono-4.8
             packages: hono@4.8.4 @opentelemetry/api@1.9.0
